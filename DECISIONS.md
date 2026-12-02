@@ -9,7 +9,7 @@ Demonstrated capability is recorded only in `VERIFICATION_LOG.md`.
 - **OPEN**: not decided, and does not block the current milestone.
 - **NEEDS USER DECISION**: Claude Code cannot settle it.
 
-Owner of this file for technical entries: Claude Code. Claude Cowork reads it and does not edit solver assumptions.
+Owner of this file for technical entries: Claude Code.
 
 ---
 

@@ -1440,3 +1440,13 @@ The M9c axle-label merge (`aacbc26`) is not exercised here: HL-93 axles are 14 f
 | Cosmetic, fixed afterwards (M10c, `77aa89f`) | The Matrices tab DOF table printed U of θ1 as "-0" (a negative zero from MATLAB's solver; Octave returns +0 here; present since M6). The table now comes from `dofTableData`, which prints F, U and R through `formatMatrixCells` (an exact zero, also -0, is "0"). testGuiHelpers injects -0 into F, U and R. Octave 8.4.0: main suite **162 passed, 0 failed** (`..._M10c_octave-8.4.0_runAllTests.log`), app check **118/118** (`..._M10c_octave-8.4.0_gui_mock_check.log`), 4 new mutants **4/4 detected**. Not yet seen in MATLAB |
 
 **Status:** the app runs in MATLAB Online from the QR code. Advice on the demo slide: a laptop or tablet, browser zoomed out if the window is cut off.
+
+## V-032 — 2026-12-02 — final code: test suite in MATLAB (run by the user)
+
+| Item | Value |
+|---|---|
+| Platform | MATLAB R2026b on the user's computer (as V-002) |
+| Code version | `main` after the M10b (round-off peak labels) and M10c (no -0 in the Matrices tab) fixes; `src/` and `tests/` are the same as at `8dbae29` |
+| Main suite | `runAllTests`: **Total: 162 passed, 0 failed, 162 tests**, the same as GNU Octave on the same code (V-030 part 3 fix note, V-031). This includes the testGuiHelpers cases added in M10b and M10c, which had run only in Octave before. Screenshot: `results/verification/2026-12-02_final_matlab_runAllTests_summary.png` |
+
+**Status:** the final code passes the full test suite in MATLAB R2026b and in GNU Octave 8.4.

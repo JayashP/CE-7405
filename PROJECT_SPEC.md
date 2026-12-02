@@ -10,7 +10,7 @@ date: "28 October 2026"
 **Course:** CE 7405, Statically Indeterminate Structures, LSU, Fall 2026.  
 **Working project title:** *Interactive Matrix-Based Bridge Analysis and Condition Assessment Platform* (the user has also used “Damage Assessment Platform” and “Bridge Condition Assessment Platform”).  
 **Revised final deadline:** **24 November 2026**; this supersedes the **5 December 2026** date printed in the older supplied course template.  
-**Development tool:** MATLAB, preferably App Designer for the GUI; Claude Code for programming; Claude Cowork for documentation.  
+**Development tool:** MATLAB, preferably App Designer for the GUI; Claude (Claude Code) as the AI assistant.  
 **Model selected:** **Option A: 2D equivalent bridge beam**, **not** 3D grillage or solid FE.  
 **Materials:** Structural steel (primary); reinforced concrete/RCC (additional simplified equivalent-linear-elastic input option).  
 **Critical priority:** A **verified numerical solver and moving-load analysis** before sophisticated GUI design or optional stages.
@@ -362,19 +362,9 @@ Sage-green visual preference and conventional support symbols apply to slides, G
 
 **Statically determinate vs indeterminate:** For a simply supported beam, changing $EI$ generally affects deflections but not load-determined reactions/moments; for continuous/propped beams it can redistribute forces. Do not interpret reduced stiffness as a direct percentage of physical damage severity or load capacity. “Damaged region” means model segment, not necessarily a physically unique flaw or girder.
 
-## 15. Coordination: Claude Code vs Claude Cowork
+## 15. Records and sources of truth
 
-| Topic | Claude Code (authoritative for code/tests) | Claude Cowork (authoritative for prose/layout) |
-|---|---|---|
-| Engineering calculations | Implement and test MATLAB source | Explain equations based on spec and actual outputs |
-| GUI | Implement and verify behavior | Draft accurate UI guide/screenshots from current version |
-| Benchmark results | Execute and save raw numeric results | Prepare verification tables, narrative, limitations; no invented values |
-| Technical changes | Record in `DECISIONS.md` and `CHANGELOG.md` | Read records; maintain dated milestone notes |
-| Documentation | Provide docstrings and reproducible examples | Write/report/layout technical theory, final report and user guide |
-| Stage 3 and Stage 4 | Implement only after gates met | Describe planned vs implemented; cite repair source when actually used |
-| Source files | Sole editing owner | Read-only access to solver/test code unless user authorizes change |
-
-**Single source of truth:** `PROJECT_SPEC.md` states agreed intentions; `DECISIONS.md` records approved changes; **executed tests and outputs** state demonstrated capability. Cowork must never elevate a conceptual feature to “implemented” without logged evidence. Prefer serial editing of shared Markdown files to avoid conflicts. If Cowork must suggest a change, propose it in a documentation note, not silently edit the solver assumptions.
+**Single source of truth:** `PROJECT_SPEC.md` states agreed intentions; `DECISIONS.md` records approved changes; **executed tests and outputs** state demonstrated capability. No feature is called “implemented” without logged evidence.
 
 ## 16. Decisions not made — do not silently infer
 
@@ -393,8 +383,6 @@ If a detail does not block the next milestone, use a conservative reversible def
 ## 17. First development gate / definition of done
 
 **Claude Code Session 1 should not attempt all four stages.** It should inspect files and environment; establish sign/units and data structure; implement two-node beam stiffness, global assembly, support reduction, basic static solve; run a simple beam benchmark **if MATLAB is available**; report exact actual vs analytical values, error, pass/fail or `NOT RUN`; and update logs. A complete first success is a reproducible, correct single-load beam analysis, *not* a mock-up that merely looks finished.
-
-**Claude Cowork Session 1** should read the same specification/proposal and Code's verified log, create controlled documentation outlines and a verification report template, record all unverified outputs as `PENDING`, and not modify executable code or invent results. After the first Code milestone, Cowork may start writing technical formulation and reporting actual benchmark data.
 
 ## 18. References and existing conversation assets
 
